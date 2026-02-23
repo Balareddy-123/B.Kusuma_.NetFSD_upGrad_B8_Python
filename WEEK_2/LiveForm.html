@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Form Validation</title>
+    <style>
+        body {
+            text-align :center;
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            justify-content: center;
+        }
+        h2 {
+            color:aqua;
+             margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;;
+        }
+
+        #finalMsg {
+            text-align: center;
+            font-weight: bold;
+
+        }
+    </style>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <label for = "name">Name: </label>
+    <input type="text" id="name" onchange="validateName()">
+    <p id = "nameMsg"></p>
+    <br><br>
+
+    <label for="Email">Email: </label>
+    <input type="text" id="email" onchange="validateEmail()">
+    <p id = "emailMsg"></p>
+    <br><br>
+
+    <label for="age">Age :</label>
+    <input type="number" id="age" onchange="validateAge()">
+    <p id = "ageMsg"></p>
+    <br><br>
+
+    <button onclick="dataSave()">Register</button>
+    <p id = "finalMsg"></p>
+
+    <script>
+        function validateName() {
+            let name = document.getElementById("name").value;
+            let message = document.getElementById("nameMsg");
+
+            if(name == "") {
+                message.innerHTML = "Name cannot be empty";
+                return false;
+            } else {
+                message.innerHTML = "Valid name";
+                return true;
+            }
+        }
+        function validateEmail() {
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("emailMsg");
+
+                if(email.includes("@")) {
+                    message.innerHTML = "Valid Email";
+                    return true;
+                } else {
+                message.innerHTML = "Email must contain @ Symbol";
+                return false;
+                }
+        }
+        function validateAge() {
+            let age = document.getElementById("age").value;
+            let message = document.getElementById("ageMsg");
+
+            if(age > 18) {
+                message.innerHTML = "Valid age";
+                return true;
+            } else {
+                message.innerHTML = "Age must be greater than 18";
+                return false;
+            }
+        }
+
+        function dataSave() {
+            let isNameValid = validateName();
+            let isValidEmail = validateEmail();
+            let isValidAge = validateAge();
+
+            if(isNameValid && isValidEmail && isValidAge)~ {
+                sessionStorage.setItem("name", document.getElementById("name").value);
+                sessionStorage.setItem("email", document.getElementById("email").value);
+                sessionStorage.setItem("age", document.getElementById("age").value);
+
+                document.getElementById("finalMsg").innerHTML = "Data Store Successfully in Storage Session";
+            } else {
+                document.getElementById("finalMsg").innerHTML = "Please Check the given values once before submitting";
+            }
+        }
+
+    </script>
+</body>
+</html>

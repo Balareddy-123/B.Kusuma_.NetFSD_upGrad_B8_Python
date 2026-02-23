@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Notes</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding : 20px;
+            margin : 50px;
+            background: lightblue;
+            justify-content: center;
+        }
+        textarea {
+            width : 50%;
+            padding : 10px;
+            border-radius: 6px;;
+        }
+        button {
+            padding : 8px;
+            margin-top : 10px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h2>My Notes</h2>
+    <textarea id="notes" placeholder="write your notes here.."></textarea>
+    <br>
+
+    <button onclick = "saveNotes()">Save</button>
+    <button onclick = "clearNotes()">Clear</button>
+
+    <script>
+        function saveNotes() {
+            let note = document.getElementById("notes").value;
+            localStorage.setItem("myNotes", note);
+            alert("Note Saved Successfully");
+        }
+
+        function loadNote() {
+            let savedNote = localStorage.getItem("myNote");
+            if(savedNote !== Null) {
+               document.getElementById("notes").value = "savedNote";
+            }
+        }
+
+        function clearNotes() {
+            localStorage.removeItem("myNotes");
+            document.getElementById("notes").value = "";
+            alert("Note is cleared!");
+        }
+        
+    </script>
+</body>
+</html>
